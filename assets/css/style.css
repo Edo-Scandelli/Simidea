@@ -603,6 +603,33 @@ html.has-cursor * { cursor: none !important; }
   background: var(--orange);
 }
 
+/* -------------------------------------------------- 7b. Fascia avvento */
+/* Sotto la hero, solo dal 1° al 24 dicembre (main.js toglie hidden). */
+.av-fascia {
+  display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.4rem);
+  padding: 1rem var(--pad);
+  background: var(--orange); color: var(--ink);
+  transition: background .35s var(--ease);
+}
+.av-fascia[hidden] { display: none; }
+.av-fascia:hover { background: var(--orange-lit); }
+.av-fascia__regalo { font-size: 1.7rem; line-height: 1; }
+.av-fascia__testo { display: grid; line-height: 1.25; }
+.av-fascia__testo b { font-family: var(--f-head); font-weight: 800; font-size: 1.05rem; letter-spacing: -.02em; }
+.av-fascia__testo span { font-size: .85rem; color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.av-fascia__vai {
+  margin-left: auto; display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.2rem; border-radius: 999px;
+  background: var(--ink); color: var(--cream);
+  font-family: var(--f-head); font-size: .85rem; font-weight: 700; white-space: nowrap;
+}
+.av-fascia:hover .av-fascia__vai .ico { transform: translateX(3px); }
+.av-fascia__vai .ico { width: 1rem; height: 1rem; fill: none; stroke: currentColor; transition: transform .35s var(--ease); }
+@media (max-width: 560px) {
+  .av-fascia__testo span { display: none; }
+  .av-fascia__vai { font-size: 0; gap: 0; padding: .7rem; }
+}
+
 /* -------------------------------------------------- 8. Manifesto */
 .manifesto {
   padding: clamp(6rem, 15vh, 12rem) 0 clamp(4rem, 9vh, 8rem);
@@ -2619,7 +2646,10 @@ html.has-cursor * { cursor: none !important; }
 .promo__azioni { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: .2rem; }
 .promo__azioni .btn { justify-content: center; }
 /* il ghost su fondo nero: bordo e testo chiari, si riempie di panna */
-.promo .btn--ghost { color: var(--cream); --btn-fill: var(--cream); --btn-fill-fg: var(--ink-deep); }
+/* il panna sta sul contenitore e non sul bottone: messo sul bottone vinceva
+   anche in hover, e il testo spariva sul riempimento panna */
+.promo__azioni { color: var(--cream); }
+.promo .btn--ghost { --btn-fill: var(--cream); --btn-fill-fg: var(--ink-deep); }
 
 
 @media (prefers-reduced-motion: reduce) {
