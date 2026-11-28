@@ -22,27 +22,28 @@
   /* --------------------------------------------------------- le caselle */
   /* tipo: sfondo | consiglio | checklist | sconto
      SFONDI: quando arrivano i file da Simone, metterli in assets/avvento/
-     (sfondo-NN-telefono.jpg 1290x2796, sfondo-NN-computer.jpg 3840x2160)
-     e scrivere pronto: true. Finche' e' false la casella mostra l'anteprima
-     disegnata e "in arrivo".
+     (sfondo-NN-telefono.jpg, sfondo-NN-computer.jpg, e sfondo-NN-anteprima.jpg
+     = il telefono rimpicciolito a 640px) e scrivere pronto: true e formati
+     (['telefono'] o ['telefono', 'computer']). Finche' e' false la casella
+     mostra l'anteprima disegnata e "in arrivo".
      SCONTI: regole DA CONFERMARE con Simone (su cosa, fino a quando, se
      cumulabili). Il testo comune e' in REGOLE_SCONTO. */
   const REGOLE_SCONTO = 'Valido su tutti i servizi Simidea, per lavori confermati entro il 31 gennaio 2027. Non cumulabile con altre promozioni.';
 
   const CASELLE = {
-    1:  { tipo: 'sfondo', titolo: 'Il primo sfondo', testo: 'Per il telefono e per il computer. Si comincia accesi.', pronto: false },
+    1:  { tipo: 'sfondo', titolo: 'Il primo sfondo', testo: 'Quadretti arancioni, come una tovaglia delle feste. Per lo schermo del telefono.', pronto: true, formati: ['telefono'] },
     2:  { tipo: 'consiglio', titolo: 'Il test del bianco e nero',
           testo: 'Prova il tuo logo in un solo colore: nero su bianco. Se non si riconosce più, il problema non è il colore. Un buon marchio regge anche senza.' },
     3:  { tipo: 'consiglio', titolo: 'Rimpiccioliscilo',
           testo: "Stampa il logo grande un centimetro, come un'icona sul telefono o un timbro. Se i dettagli si impastano, ti serve anche una versione semplificata." },
-    4:  { tipo: 'sfondo', titolo: 'Sfondo n. 2', testo: 'Un altro sfondo per il telefono e per il computer.', pronto: false },
+    4:  { tipo: 'sfondo', titolo: 'Sfondo n. 2', testo: 'Righe arancioni e bianche, come una carta da regalo. Per lo schermo del telefono.', pronto: true, formati: ['telefono'] },
     5:  { tipo: 'sconto', percento: 10, codice: 'AVVENTO10' },
     6:  { tipo: 'consiglio', titolo: 'Due caratteri bastano',
           testo: 'Uno per i titoli, uno per i testi. Il terzo quasi sempre aggiunge confusione, non personalità.' },
-    7:  { tipo: 'sfondo', titolo: 'Sfondo n. 3', testo: 'Per il telefono e per il computer.', pronto: false },
+    7:  { tipo: 'sfondo', titolo: 'Sfondo n. 3', testo: 'Una pioggia di fiocchi, quelli da pacchetto. Per lo schermo del telefono.', pronto: true, formati: ['telefono'] },
     8:  { tipo: 'consiglio', titolo: 'I colori hanno un numero',
           testo: 'Annota i codici esatti dei tuoi colori, HEX per lo schermo e CMYK per la stampa, e usa sempre quelli. "Arancione" non è un colore: #FF9900 sì.' },
-    9:  { tipo: 'sfondo', titolo: 'Sfondo n. 4', testo: 'Per il telefono e per il computer.', pronto: false },
+    9:  { tipo: 'sfondo', titolo: 'Sfondo n. 4', testo: 'Neve, stelle e qualche lampadina accesa. Per lo schermo del telefono.', pronto: true, formati: ['telefono'] },
     10: { tipo: 'sconto', percento: 15, codice: 'AVVENTO15' },
     11: { tipo: 'consiglio', titolo: 'Le foto parlano prima di te',
           testo: 'Meglio dieci foto coerenti, con la stessa luce e lo stesso tono, che cento belle e diverse. Il profilo è una vetrina, non un archivio.' },
@@ -171,7 +172,10 @@
     setTimeout(() => { btn.textContent = prima; }, 1800);
   };
 
-  const anteprimaSfondo = n => `
+  const anteprimaSfondo = (n, c) => c.pronto ? `
+    <div class="av-sfondo av-sfondo--vero" aria-hidden="true">
+      <div class="av-sfondo__tel"><img class="av-sfondo__img" src="assets/avvento/sfondo-${String(n).padStart(2, '0')}-anteprima.jpg" alt=""></div>
+    </div>` : `
     <div class="av-sfondo" aria-hidden="true">
       <div class="av-sfondo__pc"><div class="av-sfondo__img" style="--n:${n}"><span>${n}</span></div></div>
       <div class="av-sfondo__tel"><div class="av-sfondo__img" style="--n:${n}"><span>${n}</span></div></div>
@@ -185,11 +189,11 @@
 
     if (c.tipo === 'sfondo') {
       const pz = String(n).padStart(2, '0');
-      const azioni = c.pronto ? `
-        <a class="btn btn--orange" href="assets/avvento/sfondo-${pz}-telefono.jpg" download>Per il telefono</a>
-        <a class="btn btn--ghost" href="assets/avvento/sfondo-${pz}-computer.jpg" download>Per il computer</a>`
+      const formati = c.formati || ['telefono', 'computer'];
+      const azioni = c.pronto ? formati.map((f, i) => `
+        <a class="btn ${i ? 'btn--ghost' : 'btn--orange'}" href="assets/avvento/sfondo-${pz}-${f}.jpg" download="simidea-sfondo-${pz}-${f}.jpg">${formati.length > 1 ? 'Per il ' + f : 'Scarica lo sfondo'}</a>`).join('')
         : '<p class="av-nota">Lo sfondo arriva a breve: ricontrolla più tardi.</p>';
-      return testa(`Casella ${n} · Sfondo`, c.titolo) + anteprimaSfondo(n) + `
+      return testa(`Casella ${n} · Sfondo`, c.titolo) + anteprimaSfondo(n, c) + `
         <p class="av-dialogo__testo">${c.testo}</p>
         <div class="av-dialogo__azioni">${azioni}</div>
         ${c.pronto ? '<p class="av-nota">Dal telefono: tieni premuta l\'immagine scaricata e scegli "Usa come sfondo".</p>' : ''}`;

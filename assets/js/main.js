@@ -34,6 +34,7 @@
       { href: '/servizi',  nome: 'Servizi',  d: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>' },
       { href: '/progetti', nome: 'Progetti', d: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m3.5 16 5-4.5 4 3.5 3-2.5 5 4"/><circle cx="15.5" cy="9.5" r="1.4"/>' },
       { href: '/studio',   nome: 'Studio',   d: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>' },
+      { href: '/avvento',  nome: 'Avvento',  d: '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9Zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9Z"/>' },
       { href: '#contatti', nome: 'Contatti', d: '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/>' },
     ];
     const qui = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
@@ -42,6 +43,7 @@
     const barra = document.createElement('nav');
     barra.className = 'tabbar';
     barra.setAttribute('aria-label', 'Navigazione');
+    barra.style.setProperty('--voci', VOCI.length);
     barra.innerHTML = '<span class="tabbar__luce" aria-hidden="true"></span>' + VOCI.map(v => `
       <a class="tabbar__voce" href="${v.href}"${attiva(v) ? ' aria-current="page"' : ''}>
         ${ico(v.d)}<span>${v.nome}</span>
@@ -515,48 +517,91 @@
      compare su tutte le pagine. Senza JS non appare, ed e' giusto — e'
      promozione, non contenuto.
 
-     DA AGGIORNARE QUANDO CAMBIA L'AVVISO: basta toccare questo oggetto.
-     - dal/al: date di inizio e fine (al: null = nessuna scadenza). Prima di
-       "dal" esce con eyebrowPrima, dopo "al" non esce piu'.
+     DA AGGIORNARE QUANDO CAMBIA L'AVVISO: basta toccare AVVISI. Esce il
+     primo della lista che e' in corso oggi (quindi il piu' urgente va in cima).
+     - dal/al: date di inizio e fine (al: null = nessuna scadenza).
      - chiave: una per ogni avviso, cosi' chi ha chiuso il vecchio vede il
        nuovo. Va elencata nella cookie policy (qui e nella landing).
+     - nonSu: pagina dove non deve uscire (quella di cui parla).
      - righe: le pillole in vetro; ogni riga e' un elenco di pezzi separati
        da un punto. L'ultima riga e' la piu' "accesa".
      Simideals (15/10 - 15/11/2026): vedi git, commit 6675ee9. */
   const SUMUP_BUONI = 'https://giftcards.sumup.com/order/MKK0R97Z';
-  const PROMO = {
-    attiva:  true,
-    dal:     '2026-11-16',
-    al:      null,
-    chiave:  'simidea:popup-buoni',
-    eyebrow: 'Novità',
-    eyebrowPrima: 'In arrivo',
-    titolo:  'Buoni regalo.',
-    periodo: "Regala un'idea a chi vuoi",
-    righe: [
-      ['50 €', '75 €', '100 €'],
-      ['150 €', '300 €', '500 €'],
-      ['Importo libero'],
-    ],
-    azioni: [
-      { testo: 'Regala un buono', href: SUMUP_BUONI, esterno: true, classe: 'btn--orange' },
-      { testo: 'Scopri di più',   href: '/#buoni-regalo',            classe: 'btn--ghost' },
-    ],
-  };
-
-  const promoFinita   = () => !!PROMO.al && new Date() > new Date(PROMO.al + 'T23:59:59');
-  const promoInArrivo = () => new Date() < new Date(PROMO.dal + 'T00:00:00');
-
-  let promoGiaVista = false;
-  try { promoGiaVista = sessionStorage.getItem(PROMO.chiave) === '1'; } catch {}
+  const AVVISI = [
+    {
+      id:      'avvento',
+      dal:     '2026-11-28',
+      // prima che si apra la prima casella: stesso avviso, ma "in arrivo"
+      apre:    '2026-12-01',
+      prima: {
+        eyebrow: 'Dal 1° dicembre',
+        azioni: [{ testo: 'Scopri il calendario', href: '/avvento', classe: 'btn--orange' }],
+      },
+      al:      '2026-12-24',
+      chiave:  'simidea:popup-avvento',
+      nonSu:   '/avvento',
+      eyebrow: 'Dal 1° al 24 dicembre',
+      titolo:  "Il calendario dell'avvento.",
+      periodo: 'Ogni giorno una casella, ogni casella un regalo',
+      righe: [
+        ['Sfondi', 'Consigli di design'],
+        ['Checklist per il tuo brand'],
+        ['Sconti fino al 30%'],
+      ],
+      azioni: [
+        { testo: 'Apri la casella di oggi', href: '/avvento#oggi', classe: 'btn--orange' },
+      ],
+    },
+    {
+      id:      'buoni',
+      dal:     '2026-11-16',
+      al:      null,
+      chiave:  'simidea:popup-buoni',
+      eyebrow: 'Novità',
+      titolo:  'Buoni regalo.',
+      periodo: "Regala un'idea a chi vuoi",
+      righe: [
+        ['50 €', '75 €', '100 €'],
+        ['150 €', '300 €', '500 €'],
+        ['Importo libero'],
+      ],
+      azioni: [
+        { testo: 'Regala un buono', href: SUMUP_BUONI, esterno: true, classe: 'btn--orange' },
+        { testo: 'Scopri di più',   href: '/#buoni-regalo',            classe: 'btn--ghost' },
+      ],
+    },
+  ];
+  const inCorso = a => new Date() >= new Date(a.dal + 'T00:00:00')
+    && (!a.al || new Date() <= new Date(a.al + 'T23:59:59'));
 
   /* ?promo in fondo alla URL lo mostra comunque, anche fuori dalle date e anche
-     se e' gia' stato chiuso. Serve per farlo vedere al cliente: e' solo
-     un'anteprima, non cambia il comportamento normale. */
-  const promoForzata = new URLSearchParams(location.search).has('promo');
+     se e' gia' stato chiuso (?promo=avvento sceglie quale). Serve per farlo
+     vedere al cliente: e' solo un'anteprima. */
+  const qsPromo = new URLSearchParams(location.search);
+  const promoForzata = qsPromo.has('promo');
+  const PROMO = promoForzata
+    ? (AVVISI.find(a => a.id === qsPromo.get('promo')) || AVVISI.find(inCorso) || AVVISI[0])
+    : AVVISI.find(inCorso);
+  const prima = a => !!a?.apre && new Date() < new Date(a.apre + 'T00:00:00');
+  if (PROMO && prima(PROMO)) Object.assign(PROMO, PROMO.prima);
+  const quiPagina = location.pathname.replace(/\.html$/, '');
+
+  let promoGiaVista = false;
+  try { promoGiaVista = !!PROMO && sessionStorage.getItem(PROMO.chiave) === '1'; } catch {}
+
+  /* la fascia del calendario in home: solo nei giorni del calendario */
+  const fasciaAvvento = $('[data-avvento]');
+  if (fasciaAvvento && (inCorso(AVVISI[0]) || qsPromo.has('avvento'))) {
+    fasciaAvvento.hidden = false;
+    if (prima(AVVISI[0])) {
+      fasciaAvvento.href = '/avvento';
+      const vai = $('.av-fascia__vai', fasciaAvvento);
+      if (vai) vai.firstChild.textContent = 'Si apre il 1° dicembre ';
+    }
+  }
 
   // nell'app niente popup all'apertura: si entra dritti nei contenuti
-  if (PROMO.attiva && (promoForzata || (!promoFinita() && !promoGiaVista && !inWebapp))) {
+  if (PROMO && (promoForzata || (!promoGiaVista && !inWebapp && quiPagina !== PROMO.nonSu))) {
     // l'intro dura ~2,4s: il popup aspetta che abbia finito
     const introHaGiocato = !!intro && !reduced && !introGiaVista;
     const ritardo = introHaGiocato ? 3400 : 1300;
@@ -583,7 +628,7 @@
         <div class="promo__riquadro" role="dialog" aria-modal="true" aria-labelledby="promoTitolo">
           <button class="promo__chiudi" type="button" aria-label="Chiudi">✕</button>
           <div class="promo__testa">
-            <p class="eyebrow">${promoInArrivo() ? PROMO.eyebrowPrima : PROMO.eyebrow}</p>
+            <p class="eyebrow">${PROMO.eyebrow}</p>
             <p class="promo__titolo" id="promoTitolo">${PROMO.titolo}</p>
             <p class="promo__periodo">${PROMO.periodo}</p>
           </div>

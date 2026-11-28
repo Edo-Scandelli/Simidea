@@ -17,7 +17,7 @@
    QUANDO SI AGGIUNGE UNA PAGINA O UNA FOTO: aggiungerla qui sotto e alzare
    VERSIONE. Alzare VERSIONE anche quando cambiano ?v= di CSS e JS.
    ========================================================================== */
-const VERSIONE = 'simidea-2';
+const VERSIONE = 'simidea-3';
 const BASE  = VERSIONE + '-base';
 const FOTO  = VERSIONE + '-foto';
 const FONT  = 'simidea-font';           // non dipende dalla versione
@@ -32,10 +32,10 @@ const PAGINE = [
   '/offline',
 ];
 const FILE = [
-  '/assets/css/style.css?v=112',
-  '/assets/js/main.js?v=46',
-  '/assets/css/avvento.css?v=7',
-  '/assets/js/avvento.js?v=2',
+  '/assets/css/style.css?v=113',
+  '/assets/js/main.js?v=48',
+  '/assets/css/avvento.css?v=8',
+  '/assets/js/avvento.js?v=3',
   '/site.webmanifest', '/favicon.svg',
   '/assets/svg/favicon.svg', '/assets/svg/simidea-logo.svg',
   '/assets/svg/simidea-mark.svg', '/assets/svg/simidea-wordmark.svg',

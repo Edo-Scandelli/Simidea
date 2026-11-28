@@ -232,6 +232,10 @@ html.is-app .av__avviso { bottom: calc(max(.75rem, env(safe-area-inset-bottom, 0
   overflow: hidden;
 }
 .av-sfondo__tel .av-sfondo__img { border-radius: 12px; font-size: 1.4rem; }
+/* sfondo vero (solo telefono): il telefono al centro, piu' alto */
+.av-sfondo--vero { height: clamp(260px, 62vw, 340px); }
+.av-sfondo--vero .av-sfondo__tel { right: auto; left: 50%; transform: translateX(-50%); height: 100%; aspect-ratio: 1131 / 2000; }
+.av-sfondo--vero .av-sfondo__img { display: block; object-fit: cover; }
 
 /* sconto */
 .av-sconto {
