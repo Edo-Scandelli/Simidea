@@ -49,20 +49,20 @@
           testo: 'Meglio dieci foto coerenti, con la stessa luce e lo stesso tono, che cento belle e diverse. Il profilo è una vetrina, non un archivio.' },
     12: { tipo: 'checklist', larga: true, titolo: 'Il tuo brand è pronto per il 2027?',
           testo: 'Dodici domande. Spunta quelle a cui rispondi sì.' },
-    13: { tipo: 'sfondo', titolo: 'Sfondo n. 5', testo: 'Per il telefono e per il computer.', pronto: false },
+    13: { tipo: 'sfondo', titolo: 'Sfondo n. 5', testo: 'Un nastro arancione, come un pacco ancora da aprire. Per lo schermo del computer.', pronto: true, formati: ['computer'] },
     14: { tipo: 'consiglio', titolo: 'Lo spazio vuoto lavora',
           testo: 'Il bianco non è spazio sprecato: è quello che fa respirare il messaggio. Se una grafica sembra piena, prima di aggiungere prova a togliere.' },
     15: { tipo: 'sconto', percento: 20, codice: 'AVVENTO20' },
-    16: { tipo: 'sfondo', titolo: 'Sfondo n. 6', testo: 'Per il telefono e per il computer.', pronto: false },
+    16: { tipo: 'sfondo', titolo: 'Sfondo n. 6', testo: 'Due lampadine accese sul nero: accendi le tue idee. Per lo schermo del computer.', pronto: true, formati: ['computer'] },
     17: { tipo: 'consiglio', titolo: 'Una cosa alla volta',
           testo: 'Volantino, post, insegna: una sola cosa da dire, detta bene. Chi guarda ti concede tre secondi, non trenta.' },
     18: { tipo: 'consiglio', titolo: 'Uguale ovunque',
           testo: 'Biglietto da visita, Instagram, vetrina, fattura: stesso logo, stessi colori, stesso tono. Un marchio si costruisce ripetendolo.' },
-    19: { tipo: 'sfondo', titolo: 'Sfondo n. 7', testo: 'Per il telefono e per il computer.', pronto: false },
+    19: { tipo: 'sfondo', titolo: 'Sfondo n. 7', testo: 'Dal bianco all\'arancione, con Dream. Create. Inspire. Per lo schermo del computer.', pronto: true, formati: ['computer'] },
     20: { tipo: 'sconto', percento: 25, codice: 'AVVENTO25' },
     21: { tipo: 'consiglio', titolo: 'Il nome deve leggersi',
           testo: "Prima di innamorarti di un carattere elaborato, scrivi il nome della tua attività e fallo leggere a qualcuno da tre metri. Se esita, cambia carattere." },
-    22: { tipo: 'sfondo', titolo: "L'ultimo sfondo", testo: 'Per il telefono e per il computer, per chiudere in bellezza.', pronto: false },
+    22: { tipo: 'sfondo', titolo: "L'ultimo sfondo", testo: 'Due riquadri, work e personal, per mettere ordine sulla scrivania. Per lo schermo del computer.', pronto: true, formati: ['computer'] },
     23: { tipo: 'consiglio', titolo: 'Rinfresca, non stravolgere',
           testo: "Un marchio che funziona si aggiorna con piccoli ritocchi. Rifarlo da zero fa perdere quello che la gente aveva imparato a riconoscere." },
     24: { tipo: 'sconto', percento: 30, codice: 'AVVENTO30', grande: true },
@@ -172,9 +172,12 @@
     setTimeout(() => { btn.textContent = prima; }, 1800);
   };
 
-  const anteprimaSfondo = (n, c) => c.pronto ? `
+  const anteprimaSfondo = (n, c) => c.pronto ? (c.formati || []).includes('telefono') ? `
     <div class="av-sfondo av-sfondo--vero" aria-hidden="true">
       <div class="av-sfondo__tel"><img class="av-sfondo__img" src="assets/avvento/sfondo-${String(n).padStart(2, '0')}-anteprima.jpg" alt=""></div>
+    </div>` : `
+    <div class="av-sfondo av-sfondo--vero av-sfondo--pc" aria-hidden="true">
+      <div class="av-sfondo__pc"><img class="av-sfondo__img" src="assets/avvento/sfondo-${String(n).padStart(2, '0')}-anteprima.jpg" alt=""></div>
     </div>` : `
     <div class="av-sfondo" aria-hidden="true">
       <div class="av-sfondo__pc"><div class="av-sfondo__img" style="--n:${n}"><span>${n}</span></div></div>
@@ -196,7 +199,9 @@
       return testa(`Casella ${n} · Sfondo`, c.titolo) + anteprimaSfondo(n, c) + `
         <p class="av-dialogo__testo">${c.testo}</p>
         <div class="av-dialogo__azioni">${azioni}</div>
-        ${c.pronto ? '<p class="av-nota">Dal telefono: tieni premuta l\'immagine scaricata e scegli "Usa come sfondo".</p>' : ''}`;
+        ${!c.pronto ? '' : formati.includes('telefono')
+          ? '<p class="av-nota">Dal telefono: tieni premuta l\'immagine scaricata e scegli "Usa come sfondo".</p>'
+          : '<p class="av-nota">Dal computer: apri l\'immagine scaricata e impostala come sfondo della scrivania.</p>'}`;
     }
 
     if (c.tipo === 'consiglio') {
