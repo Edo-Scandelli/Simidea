@@ -1,0 +1,97 @@
+/* ============================================================
+   Fidelity card (/fidelity). Usa le variabili di style.css.
+   ============================================================ */
+
+/* testa: testo a sinistra, carta a destra */
+.fd-testa__griglia {
+  display: grid; gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .fd-testa__griglia { grid-template-columns: 1.15fr .85fr; }
+}
+.fd-azioni { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .6rem; }
+
+.fd-carta { margin: 0; justify-self: center; width: min(360px, 82vw); }
+.fd-carta img {
+  display: block; width: 100%; height: auto;
+  /* l'immagine ha margine trasparente intorno alla carta */
+  margin: -6% 0;
+  filter: drop-shadow(0 30px 50px rgb(255 153 0 / .18));
+}
+
+/* come funziona */
+.fd {
+  position: relative;
+  background: linear-gradient(180deg, #070605 0%, var(--ink-deep) 100%);
+  color: var(--cream);
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(5rem, 12vw, 8rem);
+}
+.fd__titolo {
+  margin: .8rem 0 clamp(2rem, 5vw, 3rem);
+  font-family: var(--f-display); text-transform: uppercase;
+  font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: .95; font-weight: 400;
+}
+.fd__titolo em { font-style: normal; color: var(--orange); }
+
+.fd-passi {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1rem;
+}
+@media (min-width: 760px) { .fd-passi { grid-template-columns: repeat(3, 1fr); } }
+.fd-passi li {
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border-radius: 22px;
+  background: rgb(255 255 255 / .04);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09);
+}
+.fd-passi__n {
+  display: grid; place-items: center;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--orange); color: var(--ink);
+  font-family: var(--f-head); font-weight: 800;
+}
+.fd-passi h3 {
+  margin: 1.1rem 0 .4rem;
+  font-family: var(--f-head); font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em;
+}
+.fd-passi p { margin: 0; color: color-mix(in srgb, var(--cream) 68%, transparent); }
+
+/* regole */
+.fd-regole {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+  border-radius: 26px;
+  background:
+    radial-gradient(70% 120% at 100% 120%, rgb(255 153 0 / .35), transparent 65%),
+    rgb(255 255 255 / .03);
+  box-shadow: inset 0 0 0 1px rgb(255 153 0 / .25);
+}
+.fd-regole__grande {
+  margin: .9rem 0 .8rem;
+  font-family: var(--f-head); font-weight: 700;
+  font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -.02em;
+}
+.fd-regole__grande em { font-style: normal; color: var(--orange); }
+.fd-regole__nota { margin: 0; font-size: .9rem; color: color-mix(in srgb, var(--cream) 55%, transparent); }
+
+/* domande */
+.fd-domande { margin-top: clamp(2.5rem, 6vw, 4rem); display: grid; gap: .6rem; max-width: 760px; }
+.fd-domande details {
+  border-radius: 16px; padding: 1rem 1.2rem;
+  background: rgb(255 255 255 / .04);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08);
+}
+.fd-domande summary {
+  cursor: pointer; list-style: none;
+  font-family: var(--f-head); font-weight: 700; font-size: 1.05rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.fd-domande summary::-webkit-details-marker { display: none; }
+.fd-domande summary::after { content: "+"; color: var(--orange); font-weight: 800; }
+.fd-domande details[open] summary::after { content: "–"; }
+.fd-domande details p { margin: .7rem 0 0; color: color-mix(in srgb, var(--cream) 68%, transparent); }
+.fd-domande a { color: var(--orange); }
+
+/* pulsante finche' la carta non e' attiva su PassKit */
+.fd-presto { cursor: default; opacity: .55; pointer-events: none; }
