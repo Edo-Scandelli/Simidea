@@ -99,7 +99,7 @@
 <!-- ============================================================ TESTA PAGINA -->
 <!-- Fidelity card. La carta vive su PassKit (Apple Wallet + Google Wallet):
      qui c'e' solo la spiegazione e il pulsante che apre il modulo d'iscrizione
-     di PassKit. Il link va messo in data-passkit quando il programma e' pronto. -->
+     di PassKit. -->
 <section class="srv-testa fd-testa" data-nav="dark">
   <div class="srv-testa__glow" aria-hidden="true"></div>
   <div class="shell fd-testa__griglia">
@@ -112,8 +112,11 @@
         raccogli i timbri.
       </p>
       <div class="fd-azioni" data-reveal style="--d:240ms">
-        <!-- quando PassKit e' pronto: <a class="btn btn--orange" href="LINK-PASSKIT" data-magnetic>Ottieni la carta ...</a> -->
-        <span class="btn btn--orange fd-presto" aria-disabled="true">Disponibile a breve</span>
+        <!-- modulo d'iscrizione PassKit (progetto "Simidea Fidelity Card") -->
+        <a class="btn btn--orange" href="https://pub1.pskt.io/t/4xyq0c" target="_blank" rel="noopener" data-magnetic>
+          Ottieni la carta
+          <svg class="ico" aria-hidden="true"><use href="#s-arrow"/></svg>
+        </a>
         <a class="btn btn--ghost" href="#come">Come funziona</a>
       </div>
     </div>
