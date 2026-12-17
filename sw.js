@@ -17,7 +17,7 @@
    QUANDO SI AGGIUNGE UNA PAGINA O UNA FOTO: aggiungerla qui sotto e alzare
    VERSIONE. Alzare VERSIONE anche quando cambiano ?v= di CSS e JS.
    ========================================================================== */
-const VERSIONE = 'simidea-4';
+const VERSIONE = 'simidea-5';
 const BASE  = VERSIONE + '-base';
 const FOTO  = VERSIONE + '-foto';
 const FONT  = 'simidea-font';           // non dipende dalla versione
@@ -32,7 +32,7 @@ const PAGINE = [
   '/offline',
 ];
 const FILE = [
-  '/assets/css/style.css?v=113',
+  '/assets/css/style.css?v=114',
   '/assets/js/main.js?v=48',
   '/assets/css/avvento.css?v=9',
   '/assets/js/avvento.js?v=4',
@@ -45,9 +45,9 @@ const FILE = [
 const IMMAGINI = [
   'angelo-social', 'arancy-logo', 'arancy', 'aria', 'as-club', 'aureo',
   'billboard-orange', 'chiara-moroni', 'gs-fashion-show', 'gs', 'jamile',
-  'la-studio', 'lillium', 'patty-burger', 'pexo', 'red-shift-moodboard',
+  'la-studio', 'lillium', 'offscript', 'patty-burger', 'pexo', 'red-shift-moodboard',
   'red-shift-tracklist', 'red-shift', 'rusty', 'saporito', 'shooting-fieno',
-  'simoa', 'web-app', 'web-design-mockup', 'weknowsomeone',
+  'simoa', 'simoshi', 'web-app', 'web-design-mockup', 'weknowsomeone',
   'wrong-desire-moodboard', 'wrong-desire-tracklist', 'wrong-desire',
 ].map(n => `/assets/img/${n}.jpg`);
 // i fogli di Google Fonts usati dalle pagine (stessa URL, & e non &amp;)
