@@ -6,6 +6,11 @@
       "source": "/news",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/fidelity",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
