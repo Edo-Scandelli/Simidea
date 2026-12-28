@@ -11,6 +11,11 @@
       "source": "/fidelity",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/avvento",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

@@ -17,7 +17,7 @@
    QUANDO SI AGGIUNGE UNA PAGINA O UNA FOTO: aggiungerla qui sotto e alzare
    VERSIONE. Alzare VERSIONE anche quando cambiano ?v= di CSS e JS.
    ========================================================================== */
-const VERSIONE = 'simidea-7';
+const VERSIONE = 'simidea-8';
 const BASE  = VERSIONE + '-base';
 const FOTO  = VERSIONE + '-foto';
 const FONT  = 'simidea-font';           // non dipende dalla versione
@@ -27,15 +27,12 @@ const PAGINE = [
   '/blog', '/blog/arancy-apre', '/blog/il-menu-lavora-per-te',
   '/blog/la-foto-col-telefono', '/blog/simidea-sul-telefono',
   '/blog/un-logo-e-una-decisione',
-  '/avvento',
   '/cookie-policy', '/privacy', '/termini', '/iscritto',
   '/offline',
 ];
 const FILE = [
-  '/assets/css/style.css?v=114',
-  '/assets/js/main.js?v=48',
-  '/assets/css/avvento.css?v=9',
-  '/assets/js/avvento.js?v=4',
+  '/assets/css/style.css?v=115',
+  '/assets/js/main.js?v=49',
   '/site.webmanifest', '/favicon.svg',
   '/assets/svg/favicon.svg', '/assets/svg/simidea-logo.svg',
   '/assets/svg/simidea-mark.svg', '/assets/svg/simidea-wordmark.svg',
@@ -45,7 +42,9 @@ const FILE = [
 const IMMAGINI = [
   'angelo-social', 'arancy-logo', 'arancy', 'aria', 'as-club', 'aureo',
   'billboard-orange', 'chiara-moroni', 'gs-fashion-show', 'gs', 'jamile',
-  'la-studio', 'lillium', 'offscript', 'patty-burger', 'pexo', 'red-shift-moodboard',
+  'la-studio', 'lillium',
+  'louder-than-love-moodboard', 'louder-than-love-tracklist', 'louder-than-love',
+  'offscript', 'patty-burger', 'pexo', 'red-shift-moodboard',
   'red-shift-tracklist', 'red-shift', 'rusty', 'saporito', 'shooting-fieno',
   'simoa', 'simoshi', 'web-app', 'web-design-mockup', 'weknowsomeone',
   'wrong-desire-moodboard', 'wrong-desire-tracklist', 'wrong-desire',
